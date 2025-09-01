@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Gift for Kristelle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0c0c20;
+            background-image: url('https://i.imgur.com/YKY28eT.png');
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        
+        .gift-container {
+            perspective: 1000px;
+            margin-bottom: 40px;
+        }
+        
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(-20deg) rotateY(30deg);
+            transition: transform 1s;
+            cursor: pointer;
+            margin: 50px auto;
+        }
+        
+        .gift-box.open {
+            transform: rotateX(-90deg);
+        }
+        
+        .gift-box-side {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #fd79a8, #e84393);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 20px rgba(232, 67, 147, 0.5);
+        }
+        
+        .gift-box-front {
+            transform: translateZ(100px);
+        }
+        
+        .gift-box-back {
+            transform: translateZ(-100px) rotateY(180deg);
+        }
+        
+        .gift-box-left {
+            transform: translateX(-100px) rotateY(-90deg);
+        }
+        
+        .gift-box-right {
+            transform: translateX(100px) rotateY(90deg);
+        }
+        
+        .gift-box-top {
+            transform: translateY(-100px) rotateX(90deg);
+            background: linear-gradient(45deg, #e84393, #fd79a8);
+        }
+        
+        .gift-box-bottom {
+            transform: translateY(100px) rotateX(-90deg);
+        }
+        
+        .ribbon {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #a29bfe;
+            z-index: 10;
+            transform: translateZ(101px);
+        }
+        
+        .ribbon-horizontal {
+            width: 200px;
+            height: 30px;
+            top: 85px;
+            left: 0;
+        }
+        
+        .ribbon-vertical {
+            width: 30px;
+            height: 200px;
+            top: 0;
+            left: 85px;
+        }
+        
+        .letter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 240px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: opacity 1s;
+            pointer-events: none;
+        }
+        
+        .letter.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #e84393;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .back-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        .gift-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff9ff3;
+            text-shadow: 0 0 10px #ff9ff3;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .tap-instruction {
+            text-align: center;
+            color: #a29bfe;
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0.6;
+            }
+        }
+        
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: float-heart 10s linear infinite;
+            opacity: 0;
+        }
+        
+        @keyframes float-heart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="heartsContainer"></div>
+    
+    <h1 class="gift-title">A Special Gift for Kristelle</h1>
+    
+    <div class="gift-container">
+        <div class="gift-box" id="giftBox">
+            <div class="gift-box-side gift-box-front"></div>
+            <div class="gift-box-side gift-box-back"></div>
+            <div class="gift-box-side gift-box-left"></div>
+            <div class="gift-box-side gift-box-right"></div>
+            <div class="gift-box-side gift-box-top"></div>
+            <div class="gift-box-side gift-box-bottom"></div>
+            <div class="ribbon ribbon-horizontal"></div>
+            <div class="ribbon ribbon-vertical"></div>
+        </div>
+        <p class="tap-instruction">Tap the gift to open</p>
+    </div>
+    
+    <div class="letter" id="letter">
+        <p class="message">Your gift will be available after midterm</p>
+        <p class="message">I love yaahhh ❤️</p>
+        <a href="index.html" class="back-button">Back to Birthday Page</a>
+    </div>
+
+    <script>
+        const giftBox = document.getElementById('giftBox');
+        const letter = document.getElementById('letter');
+        const heartsContainer = document.getElementById('heartsContainer');
+        
+        // Create floating hearts
+        function createHearts() {
+            const heartColors = ['#fd79a8', '#e84393', '#ff9ff3', '#a29bfe'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.animationDelay = `${Math.random() * 10}s`;
+                heart.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        createHearts();
+        
+        // Gift box click event
+        giftBox.addEventListener('click', function() {
+            giftBox.classList.add('open');
+            
+            setTimeout(() => {
+                letter.classList.add('show');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
